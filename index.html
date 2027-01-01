@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ar="HASSAN — التيشيرت اليومي">HASSAN — The Daily Tee</title>
+  <meta name="description" content="Explore the first HASSAN collection on an interactive rack. Discover the Daily Tee in seven colors." data-ar="استكشف مجموعة حسّان الأولى على علاقة تفاعلية وشاهد التيشيرت اليومي بسبعة ألوان.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HASSAN — The Daily Tee" data-ar="HASSAN — التيشيرت اليومي">
+  <meta property="og:description" content="Explore the first HASSAN collection on an interactive rack. Discover the Daily Tee in seven colors." data-ar="استكشف مجموعة حسّان الأولى على علاقة تفاعلية وشاهد التيشيرت اليومي بسبعة ألوان.">
+  <meta property="og:image" content="https://example.com/assets/images/products/hassan-front.png">
+  <link rel="icon" href="assets/h.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/rack.css">
+  <script defer src="js/gsap.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="index">
+<header class="site-header" id="top"></header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="intro">
+      <p class="eyebrow" data-ar="مجموعة الأساسيات  —  ٠١">Essentials collection &nbsp;—&nbsp; 01</p>
+      <h1 id="headline"><span data-ar="التيشيرت">The Daily</span> <em data-ar="اليومي">Tee</em></h1>
+      <a class="cta" href="products.html"><span data-ar="تسوّق المجموعة">Shop collection</span><svg class="arrow" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 9h25m-8-8 8 8-8 8"/></svg></a>
+      <nav class="rack-links" aria-label="Interactive racks">
+        <a href="#shirts"><span data-ar="القمصان">Shirts</span> ↓</a>
+        <a href="#jackets"><span data-ar="الجواكت">Jackets</span> ↓</a>
+        <a href="#trousers"><span data-ar="البناطيل">Trousers</span> ↓</a>
+        <a href="#shoes"><span data-ar="الأحذية">Shoes</span> ↓</a>
+      </nav>
+    </div>
+    <div id="rack" class="clothes-rack"></div>
+    <div class="hero-foot">
+      <a href="#collection"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1v21m-7-7 7 7 7-7"/></svg><span data-ar="اكتشف المزيد">Scroll to explore</span></a>
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v3-2a1.5 1.5 0 0 1 3 0v3-1a1.5 1.5 0 0 1 3 0v4q0 7-6 7h-1q-3 0-5-3l-4-6q0-3 3-1l1 1Z"/></svg><span data-ar="اسحب للتحريك، واضغط للعرض">Drag to swing, tap to view</span><span class="demo" data-ar="معاينة الألوان">Color preview</span></p>
+    </div>
+  </section>
+  <section id="collection" aria-labelledby="category-heading">
+    <h2 id="category-heading" data-ar="تسوّق حسب القسم">Shop by category</h2>
+    <nav id="category-links" aria-labelledby="category-heading"></nav>
+    <p data-ar="الصور والألوان المعروضة تجريبية.">Sample images and color previews.</p>
+  </section>
+  <section id="shirts" hidden></section>
+  <section id="jackets" hidden></section>
+  <section id="trousers" hidden></section>
+  <section id="shoes" hidden></section>
+  <section class="editorial">
+    <div class="photo"><img width="724" height="724" loading="lazy" src="assets/images/products/hassan-front.png" alt="Ivory shirt on a wooden hanger" data-ar="قميص عاجي على علاقة خشبية"></div>
+    <div class="story">
+      <p class="eyebrow" data-ar="قطعتنا المختارة">Featured piece</p>
+      <h2 data-ar="التيشيرت اليومي">The Daily Tee</h2>
+      <p data-ar="ياقة دائرية وأكتاف منسدلة. ارتده بمفرده أو تحت سترة خفيفة.">A round neckline and dropped shoulders. Wear it on its own or layer it under a light jacket.</p>
+      <button class="cta" id="preview"><span data-ar="اختار اللون">Choose color</span><svg class="arrow" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 9h25m-8-8 8 8-8 8"/></svg></button>
+    </div>
+  </section>
+  <section class="editorial reverse">
+    <div class="photo crop"><img width="724" height="724" loading="lazy" src="assets/images/products/hassan-front.png" alt="HASSAN chest lettering" data-ar="توقيع حسّان على الصدر"></div>
+    <div class="story">
+      <p class="eyebrow" data-ar="دار حسّان">The house of Hassan</p>
+      <h2 data-ar="أساسيات نعود إليها كل يوم.">The pieces we return to.</h2>
+      <p data-ar="بدأت حسّان بفكرة بسيطة. كيف نصنع قميصاً نختاره من الخزانة كل صباح؟ بدأنا بلون عاجي هادئ، وقصّة مريحة، وتوقيع صغير على الصدر.">HASSAN began with a question. What makes us reach for the same shirt each morning? Our first answer is a warm shade of ivory, an easy silhouette and a small signature at the chest.</p>
+      <a class="text-link" href="about.html" data-ar="قصتنا">Our story</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"></footer>
+</body>
+</html>

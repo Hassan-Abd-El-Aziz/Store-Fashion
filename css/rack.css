@@ -1,0 +1,257 @@
+.clothes-rack {
+  container-type: size;
+  --metal: linear-gradient(#62584b, #efece4 17%, #fffcf4 26%, #aca69b 44%, #4d463d 76%, #898173 94%, #3b3429);
+}
+.rail {
+  --diameter: clamp(9px, 1.6cqh, 17px);
+  position: absolute;
+  inset-inline: 0 -6%;
+  top: 16%;
+  height: var(--diameter);
+  background: var(--metal);
+  border-radius: 2px;
+  box-shadow: 1px 6px 9px #47352124, inset 1px 0 1px #3c352a;
+}
+.rail::before, .rail::after {
+  content: "";
+  position: absolute;
+  height: 115cqh;
+  bottom: 95%;
+  width: clamp(2px, .35cqh, 4px);
+  background: linear-gradient(to right, #514c42, #d1cbbc 55%, #706a60);
+}
+.rail::before { inset-inline-start: 6% }
+.rail::after { inset-inline-end: 14% }
+.rail i {
+  position: absolute;
+  top: -11%;
+  height: 122%;
+  width: 1.1em;
+  font-size: var(--diameter);
+  background: var(--metal);
+  border-radius: 2px;
+  box-shadow: 1px 0 1px #3a3024aa, -1px 0 1px #3a302488;
+}
+.rail i:first-child { inset-inline-start: calc(6% - .4em) }
+.rail i:last-of-type { inset-inline-end: calc(14% - .4em) }
+.rail i::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 60%;
+  left: 20%;
+  height: 70%;
+  background: linear-gradient(to right, #696157, #e5decd, #49443a);
+}
+.rail-cap {
+  position: absolute;
+  width: calc(var(--diameter) * .56);
+  height: 106%;
+  inset-inline-start: calc(var(--diameter) * -.28);
+  top: -3%;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #b2a99a, #4a4138);
+  border: 1px solid #ddd7c9;
+}
+button.hanger {
+  position: absolute;
+  display: block;
+  top: 16%;
+  height: min(67cqh, 76cqw);
+  transform: translateX(-50%);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button.hanger:active { cursor: grabbing }
+.hanger-drop, .hanger-swing, .hanger-yaw {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.hanger-swing { perspective: 1100px }
+.hanger-yaw {
+  transition: transform .36s ease;
+  filter: drop-shadow(6px 10px 6px #4e382932) drop-shadow(13px 18px 16px #42352629);
+}
+.hanger img {
+  filter: var(--fabric, none);
+  position: absolute;
+  display: block;
+  top: -2.1%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: 1;
+  transform: translateX(-50.1%);
+  transition: opacity .29s ease, transform .38s ease;
+  transform-origin: 50% 2%;
+}
+.hanger .rack-front {
+  transform: translateX(var(--front-hook, -51%)) rotateY(68deg);
+  opacity: 0;
+}
+.hanger.reveal .hanger-yaw {
+  transform: translateX(var(--slide)) scale(1.035);
+}
+.hanger.reveal .rack-front { opacity: 1; transform: translateX(var(--front-hook, -51%)) }
+.hanger.reveal .rack-side { opacity: 0; transform: translateX(-50.1%) rotateY(-65deg) }
+.hanger.reveal .hanger-swing::after {
+  content: "";
+  position: absolute;
+  height: 80%;
+  width: auto;
+  aspect-ratio: .85;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(calc(-50% + var(--slide)));
+  pointer-events: auto;
+}
+.rack-pager {
+  position: absolute;
+  bottom: 6%;
+  inset-inline: 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.rack-pager output {
+  font-size: 11px;
+  letter-spacing: .16em;
+  font-variant-numeric: tabular-nums;
+}
+.rack-pager button {
+  border: 1px solid #53493c80;
+  background: #faf8f195;
+  color: #28231e;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font: 22px Georgia, serif;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 30;
+}
+@media (max-width:800px) {
+  .rail { top: 10%; inset-inline: -5%; }
+  .rail::before,.rail::after { display: none }
+  .rail i { display: none }
+  button.hanger { top: 10%; height: min(75cqh, 85cqw) }
+  .rack-pager { bottom: 1% }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hanger img, .hanger-yaw { transition: none }
+}
+
+.rack-links {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 14px 28px;
+  width: fit-content;
+  padding-block: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.rack-links span { border-bottom: 1px solid currentColor; padding-bottom: 3px }
+#shirts {
+  background:
+    linear-gradient(121deg, transparent 9%, #fffdf6a6 23%, transparent 39%, #fffcf46b 49%, transparent 57%),
+    radial-gradient(ellipse at 78% 120%, #f8f4ed 0, transparent 56%),
+    linear-gradient(104deg, #e2e3df, #efeee9 32%, #bec7c9);
+}
+#trousers {
+  background:
+    linear-gradient(127deg, transparent 22%, #fffcf261 31%, transparent 45%, #fffef575 50%, transparent 57%),
+    radial-gradient(ellipse at 30% 17%, #f7f5ee 0, transparent 55%),
+    linear-gradient(115deg, #dfd9ca, #e6e3d9 44%, #c8c2b0);
+}
+.rack-hero .clothes-rack { --front-hook: -50% }
+#trousers-rack .rack-front { top: -1.7% }
+.rack-hero .hero-foot { justify-content: flex-end }
+.rack-hero .intro :is(h1,h2) { font-size: min(7.6vw, 15svh) }
+.rack-hero .intro :lang(ar):is(h1,h2) { font-size: min(6.25vw, 13svh) }
+@media (min-width:801px) and (min-height:541px) {
+  .rack-hero { min-height: min(82vw, max(600px, calc(100svh - var(--head)))) }
+}
+@media (max-width:800px) {
+  .rack-links { margin: 6px auto 0; gap: 8px 22px }
+  .rack-hero .intro :is(h1,h2) { font-size: min(12vw, 80px) }
+  .rack-hero .intro :lang(ar):is(h1,h2) { font-size: min(10.5vw, 65px) }
+}
+
+#jackets {
+  background: linear-gradient(117deg, #d8d9cf, #f5f2e8 32%, #e3e4db 54%, #b5bcad);
+}
+#shoes {
+  background:
+    linear-gradient(120deg, transparent 24%, #fffaf2a3 29%, transparent 51%),
+    linear-gradient(110deg, #d6ccbd, #f7f3eb 29%, #d9cbbc 84%, #c2b09e);
+}
+#shoe-shelf { --level: 42%; --size: min(29cqw, 35cqh); }
+#shoe-shelf .lower { --level: 72% }
+.ledge {
+  position: absolute;
+  top: var(--level);
+  inset-inline: 0 -4%;
+  height: clamp(9px, 2cqh, 18px);
+  background:
+    repeating-linear-gradient(1deg, transparent 0 2px, #492b1420 3px, transparent 4px 6px),
+    linear-gradient(90deg,#806044,#ad8054 25%,#936b45 67%,#755339);
+  box-shadow: inset 0 1px #edd6b7, 0 4px 6px #54321842, 2px 18px 21px #4d311b30;
+}
+.ledge::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 3cqh;
+  background: linear-gradient(#bb936a,#e4c5a2);
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+.shelf-shoe {
+  position: absolute;
+  top: calc(var(--level) - 1cqh);
+  width: var(--size);
+  height: calc(var(--size) * .52);
+  transform: translate(-50%,-100%);
+  z-index: 1;
+  touch-action: pan-y pinch-zoom;
+}
+.shelf-shoe::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -4%;
+  height: 15%;
+  background: radial-gradient(ellipse closest-side, #281807aa, transparent);
+  transition: scale .3s;
+}
+.shelf-shoe.reveal::before { scale: .55 1 }
+.shelf-shoe .hanger-yaw { filter: drop-shadow(3px 6px 4px #43281435); transform-origin: center bottom }
+.shelf-shoe img {
+  position: absolute;
+  inset-inline-start: 0;
+  /* Align each transparent image’s sole with the shelf surface. */
+  bottom: calc(var(--size) * var(--sole, -.243));
+  height: var(--size);
+  width: 100%;
+  object-fit: contain;
+  filter: var(--fabric, none);
+  transform-origin: center bottom;
+  transition: opacity .27s, transform .35s;
+}
+.shelf-shoe .rack-front { --sole: -.191; scale: .76; transform-origin: center 80.9%; opacity: 0; transform: rotateY(65deg) }
+.shelf-shoe.reveal .rack-front { opacity: 1; transform: rotateY(0) }
+.shelf-shoe.reveal .rack-side { opacity: 0; transform: rotateY(-65deg) }
+@media (max-width:800px) {
+  #shoe-shelf { --level: 38%; --size: min(30cqw,36cqh); height: clamp(285px,72vw,480px) }
+  #shoe-shelf .lower { --level: 74% }
+  .ledge { inset-inline: -4% }
+}

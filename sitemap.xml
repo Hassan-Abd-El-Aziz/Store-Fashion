@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/index.html</loc></url>
+  <url><loc>https://example.com/products.html</loc></url>
+  <url><loc>https://example.com/products.html?category=tees</loc></url>
+  <url><loc>https://example.com/products.html?category=shirts</loc></url>
+  <url><loc>https://example.com/products.html?category=jackets</loc></url>
+  <url><loc>https://example.com/products.html?category=trousers</loc></url>
+  <url><loc>https://example.com/products.html?category=shoes</loc></url>
+  <url><loc>https://example.com/about.html</loc></url>
+  <url><loc>https://example.com/contact.html</loc></url>
+</urlset>
